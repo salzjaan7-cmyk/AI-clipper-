@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI VideoClipper turns long videos into viral shorts with AI hooks, captions, and editing for maximum engagement.">
+    <meta name="keywords" content="AI video editing, video to shorts, AI hook generator, viral video tools">
+    <meta name="author" content="AI VideoClipper">
+    <title>AI VideoClipper - Turn Long Videos into Viral Shorts</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        header {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #ff9800;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/72296541-b371-4d08-a80c-b68a75ce98f4.png') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        #hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        #hero p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+        button {
+            background: #ff9800;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(255,152,0,0.6);
+        }
+        button:hover {
+            background: #e68900;
+            box-shadow: 0 0 20px rgba(255,152,0,0.9);
+            transform: scale(1.05);
+        }
+
+        /* Features Grid */
+        #features {
+            padding: 50px 20px;
+            background: #fff;
+            text-align: center;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .feature {
+            background: #fdfdfd;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .feature:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+        .feature.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease-out;
+        }
+
+        /* Pricing */
+        #pricing {
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .plans-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .plan {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            flex: 1 1 280px;
+            max-width: 320px;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .plan.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease-out;
+        }
+
+        /* Testimonials */
+        #testimonials {
+            padding: 50px 20px;
+            background: #f4f4f4;
+            text-align: center;
+        }
+        blockquote {
+            font-style: italic;
+            margin: 20px auto;
+            max-width: 600px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Call-to-action */
+        #call-to-action {
+            padding: 50px 20px;
+            text-align: center;
+            background: #ff9800;
+            color: #fff;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 25px 20px;
+            text-align: center;
+        }
+        .footer-links a, .social-media a {
+            color: #ff9800;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        .footer-links a:hover, .social-media a:hover {
+            text-decoration: underline;
+        }
+
+        /* Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            .plans-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">AI VideoClipper</div>
+    <nav>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#call-to-action">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="hero">
+    <h1>Transform Long Videos into Viral Shorts Instantly!</h1>
+    <p>Harness the power of AI to create engaging clips that captivate your audience.</p>
+    <button>Get Started Now</button>
+</section>
+
+<section id="features">
+    <h2>Why Choose AI VideoClipper?</h2>
+    <div class="features-grid">
+        <div class="feature">
+            <h3>AI Highlight Detection</h3>
+            <p>Our AI finds the most share-worthy moments in seconds.</p>
+        </div>
+        <div class="feature">
+            <h3>Hook Generator</h3>
+            <p>Automatically create captivating intros that grab attention instantly.</p>
+        </div>
+        <div class="feature">
+            <h3>Dynamic Clip Editing</h3>
+            <p>Edit your videos for maximum engagement.</p>
+        </div>
+        <div class="feature">
+            <h3>AI Titles & Descriptions</h3>
+            <p>Perfectly optimized titles and descriptions for reach and SEO.</p>
+        </div>
+        <div class="feature">
+            <h3>Auto Captions in 10 Fonts</h3>
+            <p>Enhance retention with stylish captions in multiple premium fonts.</p>
+        </div>
+        <div class="feature">
+            <h3>Engagement-Optimized Styling</h3>
+            <p>Tested layouts and colors designed to keep viewers glued.</p>
+        </div>
+    </div>
+</section>
+
+<section id="pricing">
+    <h2>Choose Your Plan</h2>
+    <div class="plans-container">
+        <div class="plan">
+            <h3>Basic Plan</h3>
+            <p>$19/month</p>
+            <p>Highlight Detection, Hook Generator, Basic Editing</p>
+            <button>Start Free Trial</button>
+        </div>
+        <div class="plan">
+            <h3>Pro Plan</h3>
+            <p>$49/month</p>
+            <p>All Basic + Dynamic Editing, AI Descriptions, Auto Captions</p>
+            <button>Start Free Trial</button>
+        </div>
+        <div class="plan">
+            <h3>Business Plan</h3>
+            <p>$99/month</p>
+            <p>All Pro + Engagement Styling, Priority Support</p>
+            <button>Start Free Trial</button>
+        </div>
+    </div>
+</section>
+
+<section id="testimonials">
+    <h2>What Our Users Say</h2>
+    <blockquote>"AI VideoClipper transformed my content strategy!" - Sarah J.</blockquote>
+    <blockquote>"I love how easy it is to create viral clips!" - Mark T.</blockquote>
+    <blockquote>"The AI-generated hooks are a game changer!" - Lisa K.</blockquote>
+</section>
+
+<section id="call-to-action">
+    <h2>Ready to Go Viral?</h2>
+    <p>Join thousands of creators who are transforming their videos into addictive shorts.</p>
+    <button>Get Started Today</button>
+</section>
+
+<footer>
+    <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <div class="social-media">
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+    </div>
+</footer>
+
+<!-- Scroll animation script -->
+<script>
+    const elements = document.querySelectorAll('.feature, .plan');
+    window.addEventListener('scroll', () => {
+        const triggerBottom = window.innerHeight * 0.85;
+        elements.forEach(el => {
+            const boxTop = el.getBoundingClientRect().top;
+            if (boxTop < triggerBottom) {
+                el.classList.add('visible');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
